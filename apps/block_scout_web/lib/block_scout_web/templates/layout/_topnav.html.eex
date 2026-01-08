@@ -20,6 +20,14 @@
     </button>
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link topnav-nav-link <%= tab_status("home", @conn.request_path) %>" href="<%= webapp_url(@conn) %>">
+            <span class="nav-link-icon">
+              <%= render BlockScoutWeb.IconsView, "_active_icon.html" %>
+            </span>
+            <%= gettext("Home") %>
+          </a>
+        </li>
         <%= if Application.get_env(:block_scout_web, BlockScoutWeb.WebRouter)[:enabled] do %>
           <li class="nav-item dropdown">
             <a class="nav-link topnav-nav-link dropdown-toggle" href="#" id="navbarBlocksDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
